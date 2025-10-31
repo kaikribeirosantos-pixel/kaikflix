@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaikFlix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            color: white;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+            margin: 0;
+            font-family: "Chakra Petch", sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: solid 2px rgb(42, 122, 228);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: rgb(42, 122, 228);
+            text-align: center;
+            text-shadow: 0 0 10px rgba(42, 122, 228, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Seção Chamada */
+        .chamada {
+            background: linear-gradient(135deg, rgb(184, 156, 213) 0%, rgb(120, 86, 160) 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chamada::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .chamada-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chamada-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .chamada h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .chamada p {
+            font-size: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .video-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: scale(1.02);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+            display: block;
+        }
+
+        /* Categorias */
+        .categoria {
+            padding: 50px 0;
+        }
+
+        .categoria h2 {
+            color: rgb(42, 122, 228);
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid rgb(42, 122, 228);
+        }
+
+        .categoria-videos {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 0;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(42, 122, 228) rgba(255, 255, 255, 0.1);
+        }
+
+        .categoria-videos::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .categoria-videos::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .categoria-videos::-webkit-scrollbar-thumb {
+            background: rgb(42, 122, 228);
+            border-radius: 10px;
+        }
+
+        .categoria-videos a {
+            display: block;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .categoria-videos a:hover {
+            transform: translateY(-5px);
+        }
+
+        .categoria-videos img {
+            opacity: 0.7;
+            height: 200px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .categoria-videos img:hover {
+            opacity: 1.0;
+            border: 3px solid rgb(42, 228, 122);
+            box-shadow: 0 10px 20px rgba(42, 228, 122, 0.3);
+        }
+
+        /* Seção Destaque */
+        .destaque {
+            padding: 50px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .destaque h2 {
+            color: rgb(42, 122, 228);
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid rgb(42, 122, 228);
+        }
+
+        .video-destaque {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .video-destaque:hover {
+            transform: scale(1.01);
+        }
+
+        .video-destaque iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .chamada-content {
+                flex-direction: column;
+            }
+            
+            .chamada-texto {
+                text-align: center;
+            }
+            
+            .video-destaque iframe {
+                height: 300px;
+            }
+            
+            header h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chamada {
+                padding: 50px 0;
+            }
+            
+            .chamada h1 {
+                font-size: 32px;
+            }
+            
+            .video-destaque iframe {
+                height: 200px;
+            }
+            
+            .categoria-videos img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>KAIKFLIX</h1>
+        </div>
+    </header>
+
+    <section class="chamada">
+        <div class="container">
+            <div class="chamada-content">
+                <div class="chamada-texto">
+                    <h1>ATRAVÉS DO ARANHAVERSO</h1>
+                    <p>#homem-aranha</p>
+                </div>
+
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/gt_fAE1Eg2Q?si=EEv-tsY_b1B2OwKE"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categoria">
+        <div class="container">
+            <h2>Filmes e séries</h2>
+            <div class="categoria-videos">
+                <a href="https://www.youtube.com/watch?v=cs15QqG6Gjc">
+                    <img src="https://img.youtube.com/vi/cs15QqG6Gjc/maxresdefault.jpg" />
+                </a>
+                <a href="https://www.youtube.com/watch?v=nCmIwcycUJ8">
+                    <img src="https://img.youtube.com/vi/nCmIwcycUJ8/maxresdefault.jpg" />
+                </a>
+                <a href="https://www.youtube.com/watch?v=FvRmEapoHRc">
+                    <img src="https://img.youtube.com/vi/FvRmEapoHRc/maxresdefault.jpg" />
+                </a>
+                <a href="https://www.youtube.com/watch?v=Ipkw_hWW-Hw">
+                    <img src="https://img.youtube.com/vi/Ipkw_hWW-Hw/maxresdefault.jpg" />
+                </a>
+                <a href="https://www.youtube.com/watch?v=d4DzMNGoyis">
+                    <img src="https://img.youtube.com/vi/d4DzMNGoyis/maxresdefault.jpg" />
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova seção com o embed solicitado -->
+    <section class="destaque">
+        <div class="container">
+            <h2>Em Destaque</h2>
+            <div class="video-destaque">
+                <iframe width="1310" height="737" src="https://www.youtube.com/embed/PIKzjq_ANX0" 
+                    title="Relâmpago McQueen Corre Contra Francesco na Itália! | Pixar Carros" frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
